@@ -1,0 +1,1 @@
+<!-- views/pages/teacher/manage_grades.php - Trang quản lý điểm -->

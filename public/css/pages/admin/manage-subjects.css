@@ -1,0 +1,53 @@
+/* public/css/pages/admin/manage-subjects.css */
+
+/* --- CORE STYLES (Borrowed from other management pages) --- */
+.page-header { margin-bottom: 2rem; }
+.page-header-content { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; background: var(--surface-color); border-radius: 16px; border: 1px solid var(--border-color); }
+.page-title { display: flex; align-items: center; gap: 0.75rem; font-size: 1.5rem; font-weight: 600; margin: 0; }
+.page-subtitle { margin-top: 0.25rem; color: var(--text-secondary); }
+
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+.stat-card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 1.5rem; display: flex; align-items: center; gap: 1rem; transition: all 0.3s ease; }
+.stat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-medium); }
+.stat-icon { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; }
+.subject-stat { background: #f97316; }
+.stat-number { font-size: 1.75rem; font-weight: 700; }
+.stat-label { color: var(--text-secondary); }
+
+.table-card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.table-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-color); }
+.table-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.2rem; font-weight: 600; }
+.table-wrapper { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th, .data-table td { padding: 1rem 1.5rem; text-align: left; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+.data-table th { font-weight: 600; }
+.action-buttons { display: flex; gap: 0.5rem; }
+.btn-action { background: transparent; border: 1px solid var(--border-color); border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; }
+.btn-action:hover { background: var(--primary-light); color: var(--primary-color); }
+.btn-delete-subject:hover { background: #fee2e2; color: #b91c1c; }
+
+/* Badge for Subject ID */
+.id-badge {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* --- MODAL STYLES (Same as class-management) --- */
+#subject-modal .modal-content { max-width: 700px; padding: 0; }
+#subject-modal .modal-header { display: flex; align-items: center; padding: 1.5rem 2rem; border-bottom: 1px solid var(--border-color); }
+#subject-modal .modal-header-icon { width: 40px; height: 40px; background: var(--primary-light); color: var(--primary-color); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 1rem; }
+#subject-modal .modal-title { margin: 0; flex-grow: 1; font-size: 1.25rem; font-weight: 600; }
+#subject-modal .close-btn { background: transparent; border: none; cursor: pointer; padding: 0.5rem; border-radius: 50%; color: var(--text-secondary); transition: all 0.2s ease; }
+#subject-modal .close-btn:hover { background: var(--primary-light); color: var(--primary-color); }
+#subject-modal .modal-body { padding: 2rem; }
+.modern-form .form-grid { display: grid; grid-template-columns: 1fr; }
+.modern-form .form-group.full-width { grid-column: 1 / -1; }
+.modern-form label { font-weight: 500; margin-bottom: 0.5rem; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+.modern-form input { width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border-color); border-radius: 12px; background-color: var(--background-color); font-size: 0.95rem; transition: all 0.3s ease; color: var(--text-primary); }
+.modern-form input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px var(--primary-light); }
+#subject-modal .modal-footer { display: flex; justify-content: flex-end; gap: 1rem; padding: 1.5rem 2rem; border-top: 1px solid var(--border-color); background-color: var(--background-color); }
+.btn-secondary { background-color: var(--surface-color); color: var(--text-primary); border: 1px solid var(--border-color); }
+.btn-secondary:hover { background-color: var(--primary-light); }
