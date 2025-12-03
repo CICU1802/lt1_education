@@ -1,12 +1,8 @@
+# .htaccess cơ bản để chuyển mọi request tới index.php
 <IfModule mod_rewrite.c>
-RewriteEngine On
-
-# Điều kiện: bỏ qua các file và thư mục đã tồn tại
-# Điều này cho phép các file css, js, hình ảnh được truy cập trực tiếp
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-
-# Quy tắc: Chuyển hướng tất cả các request khác vào file index.php
-RewriteRule ^(.*)$ index.php?url=$1 [L,QSA]
-
+    RewriteEngine On
+    # Requests fall back to this front controller when targeting virtual paths.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
 </IfModule>

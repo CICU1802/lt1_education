@@ -1,1 +1,0 @@
-<!-- views/pages/student/grades.php - Trang xem điểm của học sinh -->

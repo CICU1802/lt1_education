@@ -1,0 +1,48 @@
+{
+    "name": "lt1-education/system",
+    "description": "LT1 Education Management System - Professional PHP MVC Application",
+    "type": "project",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "LT1 Education Development Team",
+            "email": "info@lt1education.vn"
+        }
+    ],
+    "require": {
+        "php": ">=8.0",
+        "vlucas/phpdotenv": "^5.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "files": [
+            "app/Helpers/env_helper.php",
+            "app/Helpers/url_helper.php",
+            "app/Helpers/icon_helper.php",
+            "app/Helpers/role_helper.php",
+            "app/Helpers/view_helper.php",
+            "app/Helpers/AssetManager.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "test": "phpunit",
+        "format": "php-cs-fixer fix"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

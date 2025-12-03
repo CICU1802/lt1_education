@@ -1,0 +1,43 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+/.vscode/
+/.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+/logs/*.log
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+
+# Upload files (nên backup riêng)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Build artifacts
+/public/build/
+
+# PHP
+composer.lock
+.phpunit.result.cache
+
+# Sessions
+/storage/sessions/*
+!/storage/sessions/.gitkeep

@@ -1,0 +1,477 @@
+/**
+ * Grade Table Editor - Spreadsheet-like Styling
+ * Phase 3: Core Interactions Enhancement
+ */
+
+/* ===========================
+   Table Container
+   =========================== */
+.grade-table-container {
+    position: relative;
+    overflow-x: auto;
+    overflow-y: visible;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background: white;
+}
+
+/* ===========================
+   Table Base Styles
+   =========================== */
+[data-grade-table] {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+}
+
+[data-grade-table] thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+[data-grade-table] thead th {
+    padding: 16px 12px;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    white-space: nowrap;
+}
+
+[data-grade-table] thead th:first-child {
+    border-top-left-radius: 12px;
+    padding-left: 24px;
+}
+
+[data-grade-table] thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+[data-grade-table] tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+[data-grade-table] tbody tr:hover {
+    background-color: rgba(102, 126, 234, 0.03);
+}
+
+[data-grade-table] tbody tr:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.01);
+}
+
+[data-grade-table] tbody td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+[data-grade-table] tbody td:first-child {
+    padding-left: 24px;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+/* ===========================
+   Editable Grade Cells
+   =========================== */
+.grade-cell--editable {
+    position: relative;
+    min-width: 80px;
+    min-height: 40px;
+    padding: 8px 12px !important;
+    text-align: center;
+    cursor: text;
+    outline: none;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid transparent;
+}
+
+.grade-cell--editable:hover {
+    background: rgba(102, 126, 234, 0.05);
+    border-color: rgba(102, 126, 234, 0.2);
+}
+
+/* Active/Focused State */
+.grade-cell--editable.grade-cell--active {
+    background: white;
+    border-color: #667eea;
+    box-shadow: 
+        0 0 0 3px rgba(102, 126, 234, 0.1),
+        0 2px 8px rgba(102, 126, 234, 0.15);
+    z-index: 5;
+}
+
+/* Saving State */
+.grade-cell--editable.grade-cell--saving {
+    background: rgba(251, 191, 36, 0.1);
+    border-color: #fbbf24;
+    animation: pulse-saving 1.5s infinite;
+}
+
+@keyframes pulse-saving {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(251, 191, 36, 0);
+    }
+}
+
+/* Saved State */
+.grade-cell--editable.grade-cell--saved {
+    background: rgba(34, 197, 94, 0.1);
+    border-color: #22c55e;
+    animation: pulse-success 0.6s ease;
+}
+
+@keyframes pulse-success {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Error State */
+.grade-cell--editable.grade-cell--error {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
+    animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-4px);
+    }
+    75% {
+        transform: translateX(4px);
+    }
+}
+
+/* Empty Cell Placeholder */
+.grade-cell--editable:empty::before {
+    content: '--';
+    color: #9ca3af;
+    font-weight: 300;
+}
+
+.grade-cell--editable.grade-cell--active:empty::before {
+    content: '';
+}
+
+/* ===========================
+   Toast Notifications
+   =========================== */
+.grade-toast {
+    position: fixed;
+    bottom: -60px;
+    right: 24px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    transition: bottom 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.grade-toast--show {
+    bottom: 24px;
+}
+
+.grade-toast--success {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+}
+
+.grade-toast--error {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+}
+
+.grade-toast--info {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+}
+
+/* ===========================
+   Help Overlay
+   =========================== */
+.grade-help-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: fadeIn 0.3s ease;
+}
+
+.grade-help-content {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.grade-help-content h3 {
+    margin: 0 0 20px 0;
+    font-size: 24px;
+    color: #1f2937;
+}
+
+.grade-help-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px 0;
+}
+
+.grade-help-content li {
+    padding: 12px 0;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.grade-help-content kbd {
+    display: inline-block;
+    padding: 4px 8px;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ===========================
+   Column Actions
+   =========================== */
+.grade-column-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+.grade-column-actions button {
+    padding: 4px 8px;
+    border: none;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.grade-column-actions button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.grade-column-actions button:active {
+    transform: scale(0.95);
+}
+
+/* ===========================
+   Quick Stats Bar
+   =========================== */
+.grade-stats-bar {
+    display: flex;
+    gap: 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+    flex-wrap: wrap;
+}
+
+.grade-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.grade-stat-label {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.grade-stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ===========================
+   Toolbar Actions
+   =========================== */
+.grade-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.grade-toolbar-left,
+.grade-toolbar-right {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.grade-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #374151;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.grade-toolbar button:hover {
+    background: #f9fafb;
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.grade-toolbar button.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+
+.grade-toolbar button.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* ===========================
+   Responsive Design
+   =========================== */
+@media (max-width: 768px) {
+    .grade-table-container {
+        border-radius: 8px;
+    }
+    
+    [data-grade-table] thead th,
+    [data-grade-table] tbody td {
+        padding: 8px;
+        font-size: 13px;
+    }
+    
+    [data-grade-table] tbody td:first-child {
+        padding-left: 12px;
+    }
+    
+    .grade-cell--editable {
+        min-width: 60px;
+        min-height: 36px;
+        padding: 6px 8px !important;
+    }
+    
+    .grade-toast {
+        right: 12px;
+        left: 12px;
+        bottom: -60px;
+    }
+    
+    .grade-toast--show {
+        bottom: 12px;
+    }
+    
+    .grade-help-content {
+        margin: 20px;
+        padding: 24px;
+    }
+    
+    .grade-toolbar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+    
+    .grade-toolbar-left,
+    .grade-toolbar-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* ===========================
+   Print Styles
+   =========================== */
+@media print {
+    .grade-toolbar,
+    .grade-toast,
+    .grade-help-overlay,
+    .grade-column-actions {
+        display: none !important;
+    }
+    
+    .grade-cell--editable {
+        border: 1px solid #d1d5db !important;
+        background: white !important;
+    }
+    
+    [data-grade-table] {
+        box-shadow: none;
+    }
+}

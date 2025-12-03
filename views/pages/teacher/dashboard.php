@@ -1,1 +1,0 @@
-<!-- views/pages/teacher/dashboard.php - Bảng điều khiển của giáo viên -->

@@ -1,0 +1,17 @@
+{
+  "name": "lt1-education",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend asset build scripts for LT1 Education",
+  "scripts": {
+    "dev": "npm run assets:dev",
+    "build": "npm run assets:build",
+    "assets:dev": "php resources/tools/build_css_bundle.php && php resources/tools/minify_js.php",
+    "assets:build": "php resources/tools/build_css_bundle.php && php resources/tools/minify_js.php",
+    "test": "php tests/run.php"
+  },
+  "engines": {
+    "node": ">=18",
+    "npm": ">=9"
+  }
+}

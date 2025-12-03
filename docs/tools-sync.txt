@@ -1,0 +1,3 @@
+php resources/tools/build_css_bundle.php
+php resources/tools/minify_js.php
+php tests/run.php
